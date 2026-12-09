@@ -377,13 +377,15 @@
       box-shadow: 0 0 0 4px rgba(140, 63, 54, 0.12);
     }
 
-    #add-guest {
+    #add-guest,
+    #add-more {
       border: 1px solid rgba(27, 54, 93, 0.18);
       background: transparent;
       color: var(--navy);
     }
 
     #add-guest:focus-visible,
+    #add-more:focus-visible,
     .guest-remove:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 3px;
@@ -711,6 +713,11 @@
               Pilot’s Log: Confirm Your Attendance
             </h2>
 
+            <p id="saved-note" hidden class="mt-5 text-center text-[0.68rem] uppercase tracking-[0.22em] text-navy/65">
+              Already on the list
+              <span id="saved-names" class="mt-1 block font-serif text-lg normal-case tracking-normal text-navy"></span>
+            </p>
+
             <form id="rsvp-form" class="mt-5" novalidate>
               <div id="guest-fields">
                 <div>
@@ -769,6 +776,14 @@
                 Logged for
                 <span id="logged-name" class="mt-1 block font-serif text-lg normal-case tracking-normal text-navy"></span>
               </p>
+              <button
+                id="add-more"
+                type="button"
+                class="mx-auto mt-6 flex min-h-11 w-full max-w-xs items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.16em]"
+              >
+                <span aria-hidden="true">+</span>
+                Add more guests
+              </button>
             </div>
 
             <noscript>
@@ -907,11 +922,25 @@
       const successEl = document.getElementById("success");
       const heading = document.getElementById("rsvp-heading");
       const loggedNameEl = document.getElementById("logged-name");
+      const savedNote = document.getElementById("saved-note");
+      const savedNamesEl = document.getElementById("saved-names");
+      const addMoreButton = document.getElementById("add-more");
       const spinner = document.getElementById("spinner");
       const planeIcon = document.getElementById("plane-icon");
       const statusEl = document.getElementById("status");
       const maxGuests = 10;
+      const logged = [];
       let submitting = false;
+
+      function nameLines(container, names) {
+        container.replaceChildren();
+        names.forEach(function (name) {
+          const line = document.createElement("span");
+          line.className = "mt-1 block";
+          line.textContent = name;
+          container.appendChild(line);
+        });
+      }
 
       function guestInputs() {
         return Array.from(fields.querySelectorAll(".guest-input"));
@@ -987,16 +1016,42 @@
         statusEl.textContent = isLoading ? "Sending your RSVP." : "";
       }
 
+      function resetForm() {
+        guestInputs().slice(1).forEach(function (input) {
+          input.parentElement.remove();
+        });
+        const first = document.getElementById("guest-name");
+        first.value = "";
+        first.disabled = false;
+        setError("");
+        addButton.hidden = false;
+        addButton.disabled = false;
+        button.disabled = false;
+        button.setAttribute("aria-busy", "false");
+        spinner.classList.add("hidden");
+        planeIcon.classList.remove("hidden");
+        submitting = false;
+      }
+
+      function showFormAgain() {
+        resetForm();
+        nameLines(savedNamesEl, logged);
+        savedNote.hidden = false;
+        successEl.hidden = true;
+        heading.hidden = false;
+        form.hidden = false;
+        statusEl.textContent = "Add another guest.";
+        document.getElementById("guest-name").focus();
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      }
+
       function showSuccess(names) {
+        names.forEach(function (name) { logged.push(name); });
         heading.hidden = true;
         form.hidden = true;
-        loggedNameEl.replaceChildren();
-        names.forEach(function (name) {
-          const line = document.createElement("span");
-          line.className = "mt-1 block";
-          line.textContent = name;
-          loggedNameEl.appendChild(line);
-        });
+        savedNote.hidden = true;
+        nameLines(loggedNameEl, logged);
         successEl.hidden = false;
         statusEl.textContent = "Welcome Aboard! Your RSVP has been logged. Thank you for celebrating with us!";
         successEl.focus({ preventScroll: true });
@@ -1084,6 +1139,7 @@
       });
 
       addButton.addEventListener("click", addGuest);
+      addMoreButton.addEventListener("click", showFormAgain);
       document.getElementById("guest-name").addEventListener("input", function () {
         if (errorEl.textContent) setError("");
       });
