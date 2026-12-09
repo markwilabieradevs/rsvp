@@ -1,0 +1,15 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+.idea/
+.vscode/
+*.swp
+
+.env
+.env.*
+!.env.example
+
+.vercel
+node_modules/
