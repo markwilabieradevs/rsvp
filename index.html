@@ -151,6 +151,33 @@
       animation-delay: -8s;
     }
 
+    .cloud-wide {
+      animation-name: drift-wide;
+      animation-duration: 22s;
+    }
+
+    .cloud-far {
+      animation-duration: 32s;
+      animation-delay: -14s;
+    }
+
+    .flyer {
+      position: fixed;
+      left: 0;
+      z-index: 0;
+      animation: fly linear infinite;
+    }
+
+    .flyer-a { top: 12vh; animation-duration: 27s; animation-delay: -8s; }
+    .flyer-b { top: 38vh; animation-duration: 41s; animation-delay: -22s; }
+    .flyer-c { top: 63vh; animation-duration: 33s; animation-delay: -15s; }
+    .flyer-d {
+      top: 84vh;
+      animation-name: fly-return;
+      animation-duration: 37s;
+      animation-delay: -6s;
+    }
+
     .bob {
       animation: bob 7s ease-in-out infinite;
     }
@@ -312,8 +339,23 @@
     }
 
     @keyframes drift {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(16px, -8px, 0); }
+      from { transform: translate3d(-10px, 4px, 0); }
+      to { transform: translate3d(26px, -12px, 0); }
+    }
+
+    @keyframes drift-wide {
+      from { transform: translate3d(-28px, 10px, 0); }
+      to { transform: translate3d(54px, -18px, 0); }
+    }
+
+    @keyframes fly {
+      from { transform: translate3d(-22vw, 12px, 0); }
+      to { transform: translate3d(112vw, -18px, 0); }
+    }
+
+    @keyframes fly-return {
+      from { transform: translate3d(112vw, -10px, 0); }
+      to { transform: translate3d(-22vw, 16px, 0); }
     }
 
     @keyframes bob {
@@ -349,18 +391,36 @@
   </svg>
 
   <div class="sky relative min-h-dvh">
-    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <svg class="absolute left-[-4rem] top-24 h-24 w-56 opacity-80 cloud sm:left-6" viewBox="0 0 220 90" fill="none">
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <svg class="cloud absolute left-[-4rem] top-24 h-24 w-56 opacity-80 sm:left-6" viewBox="0 0 220 90" fill="none">
         <ellipse cx="78" cy="52" rx="58" ry="24" fill="#fff"/>
         <ellipse cx="118" cy="46" rx="40" ry="22" fill="#fff"/>
         <ellipse cx="48" cy="50" rx="28" ry="16" fill="#F4EFE6"/>
+      </svg>
+      <svg class="cloud cloud-wide absolute right-[-2rem] top-14 h-14 w-36 opacity-60 sm:right-16" viewBox="0 0 200 80" fill="none">
+        <ellipse cx="88" cy="44" rx="46" ry="18" fill="#fff"/>
+        <ellipse cx="122" cy="40" rx="28" ry="15" fill="#F7F3EC"/>
+        <ellipse cx="58" cy="46" rx="22" ry="12" fill="#fff"/>
+      </svg>
+      <svg class="cloud cloud-slow absolute left-[-3rem] top-[19rem] h-16 w-40 opacity-55" viewBox="0 0 200 80" fill="none">
+        <ellipse cx="86" cy="44" rx="44" ry="16" fill="#fff"/>
+        <ellipse cx="118" cy="40" rx="26" ry="14" fill="#F4EFE6"/>
       </svg>
       <svg class="cloud cloud-slow absolute right-[-3rem] top-[28rem] h-20 w-48 opacity-70 sm:right-0" viewBox="0 0 200 80" fill="none">
         <ellipse cx="90" cy="46" rx="52" ry="20" fill="#fff"/>
         <ellipse cx="126" cy="40" rx="32" ry="18" fill="#F7F3EC"/>
         <ellipse cx="58" cy="44" rx="24" ry="14" fill="#fff"/>
       </svg>
-      <svg class="cloud absolute bottom-10 left-[-2rem] hidden h-16 w-40 opacity-60 lg:block" viewBox="0 0 180 70" fill="none">
+      <svg class="cloud cloud-wide absolute left-[-2rem] top-[46rem] h-14 w-36 opacity-50" viewBox="0 0 180 70" fill="none">
+        <ellipse cx="78" cy="38" rx="42" ry="15" fill="#fff"/>
+        <ellipse cx="108" cy="34" rx="24" ry="13" fill="#F7F3EC"/>
+      </svg>
+      <svg class="cloud cloud-far absolute right-[-2.5rem] top-[64%] h-16 w-44 opacity-55" viewBox="0 0 200 80" fill="none">
+        <ellipse cx="92" cy="46" rx="50" ry="18" fill="#fff"/>
+        <ellipse cx="128" cy="40" rx="30" ry="16" fill="#F4EFE6"/>
+        <ellipse cx="60" cy="44" rx="22" ry="12" fill="#fff"/>
+      </svg>
+      <svg class="cloud cloud-far absolute bottom-16 left-[-2rem] h-16 w-40 opacity-60 lg:left-8" viewBox="0 0 180 70" fill="none">
         <ellipse cx="80" cy="40" rx="48" ry="16" fill="#fff"/>
         <ellipse cx="112" cy="36" rx="28" ry="14" fill="#F7F3EC"/>
       </svg>
@@ -372,6 +432,18 @@
 
       <div class="bob absolute left-4 top-6 text-navy sm:left-8 sm:top-8">
         <svg class="h-4 w-11 sm:h-5 sm:w-14"><use href="#airplane"/></svg>
+      </div>
+      <div class="flyer flyer-a text-navy/80">
+        <svg class="h-4 w-12 sm:h-5 sm:w-16"><use href="#airplane"/></svg>
+      </div>
+      <div class="flyer flyer-b text-navy/55">
+        <svg class="h-3.5 w-10 sm:h-[1.15rem] sm:w-14"><use href="#airplane"/></svg>
+      </div>
+      <div class="flyer flyer-c text-navy/70">
+        <svg class="h-3 w-9 sm:h-4 sm:w-12"><use href="#airplane"/></svg>
+      </div>
+      <div class="flyer flyer-d text-[#8d6b32]">
+        <svg class="h-3.5 w-11 -scale-x-100 sm:h-4 sm:w-14"><use href="#airplane"/></svg>
       </div>
 
       <svg class="absolute right-3 top-3 h-14 w-14 text-navy opacity-70 sm:right-8 sm:top-6 sm:h-[4.5rem] sm:w-[4.5rem]" viewBox="0 0 100 100" fill="none">
