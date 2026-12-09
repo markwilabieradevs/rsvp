@@ -168,14 +168,32 @@
       animation: fly linear infinite;
     }
 
-    .flyer-a { top: 12vh; animation-duration: 27s; animation-delay: -8s; }
-    .flyer-b { top: 38vh; animation-duration: 41s; animation-delay: -22s; }
-    .flyer-c { top: 63vh; animation-duration: 33s; animation-delay: -15s; }
+    .flyer img,
+    .bob img {
+      display: block;
+      height: auto;
+      filter: drop-shadow(0 10px 12px rgba(27, 54, 93, 0.16));
+    }
+
+    .flyer-a { top: 11vh; animation-duration: 27s; animation-delay: -8s; }
+    .flyer-a img { width: 9.5rem; }
+    .flyer-b { top: 36vh; animation-duration: 41s; animation-delay: -22s; }
+    .flyer-b img { width: 7.25rem; }
+    .flyer-c { top: 61vh; animation-duration: 33s; animation-delay: -15s; }
+    .flyer-c img { width: 6rem; }
     .flyer-d {
-      top: 84vh;
+      top: 82vh;
       animation-name: fly-return;
       animation-duration: 37s;
       animation-delay: -6s;
+    }
+    .flyer-d img { width: 8rem; transform: scaleX(-1); }
+
+    @media (min-width: 640px) {
+      .flyer-a img { width: 13rem; }
+      .flyer-b img { width: 10rem; }
+      .flyer-c img { width: 8rem; }
+      .flyer-d img { width: 11rem; }
     }
 
     .bob {
@@ -430,20 +448,20 @@
         <path class="route" d="M-30 690C240 600 430 820 720 720s300-150 560 20" fill="none" stroke="#1B365D" stroke-width="1.4" stroke-linecap="round" opacity="0.16" style="animation-delay:-12s"/>
       </svg>
 
-      <div class="bob absolute left-4 top-6 text-navy sm:left-8 sm:top-8">
-        <svg class="h-4 w-11 sm:h-5 sm:w-14"><use href="#airplane"/></svg>
+      <div class="bob absolute left-2 top-3 sm:left-6 sm:top-5">
+        <img src="assets/plane.png" width="559" height="410" alt="" class="w-16 sm:w-24" />
       </div>
-      <div class="flyer flyer-a text-navy/80">
-        <svg class="h-4 w-12 sm:h-5 sm:w-16"><use href="#airplane"/></svg>
+      <div class="flyer flyer-a">
+        <img src="assets/plane.png" width="559" height="410" alt="" />
       </div>
-      <div class="flyer flyer-b text-navy/55">
-        <svg class="h-3.5 w-10 sm:h-[1.15rem] sm:w-14"><use href="#airplane"/></svg>
+      <div class="flyer flyer-b">
+        <img src="assets/plane.png" width="559" height="410" alt="" />
       </div>
-      <div class="flyer flyer-c text-navy/70">
-        <svg class="h-3 w-9 sm:h-4 sm:w-12"><use href="#airplane"/></svg>
+      <div class="flyer flyer-c">
+        <img src="assets/plane.png" width="559" height="410" alt="" />
       </div>
-      <div class="flyer flyer-d text-[#8d6b32]">
-        <svg class="h-3.5 w-11 -scale-x-100 sm:h-4 sm:w-14"><use href="#airplane"/></svg>
+      <div class="flyer flyer-d">
+        <img src="assets/plane.png" width="559" height="410" alt="" />
       </div>
 
       <svg class="absolute right-3 top-3 h-14 w-14 text-navy opacity-70 sm:right-8 sm:top-6 sm:h-[4.5rem] sm:w-[4.5rem]" viewBox="0 0 100 100" fill="none">
