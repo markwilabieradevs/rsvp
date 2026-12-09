@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="robots" content="noindex" />
+  <title>Guest list · Holy Baptism</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF8F5'/%3E%3Cpath d='M3 17h15l3.2-6.2h2.2L21 17h7.2l2.8-2.2v2.3L28.2 15H21l2.4 6.4h-2.2L18 17H5.2L3.4 20H1.2L3 16.2z' fill='%231B365D'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { cream: "#FAF8F5", navy: "#1B365D", gold: "#C5A059" },
+          fontFamily: {
+            serif: ["Fraunces", "Palatino", "Georgia", "serif"],
+            sans: ["Outfit", "Segoe UI", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(197, 160, 89, 0.16), transparent 42%),
+        #faf8f5;
+      color: #1b365d;
+      font-family: Outfit, "Segoe UI", sans-serif;
+    }
+    #passcode, #search {
+      font-size: 16px;
+      background: #fff;
+      border: 1px solid rgba(27, 54, 93, 0.16);
+      border-radius: 0.9rem;
+    }
+    #passcode:focus, #search:focus {
+      outline: none;
+      border-color: #c5a059;
+      box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
+    }
+    button { font: inherit; }
+    .action {
+      background: #1b365d;
+      color: #faf8f5;
+    }
+    .action:disabled { opacity: 0.6; cursor: not-allowed; }
+    .action:focus-visible, a:focus-visible { outline: 2px solid #c5a059; outline-offset: 3px; }
+  </style>
+</head>
+<body class="min-h-dvh antialiased">
+  <main class="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <p class="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-[#2a466e]">Pilot’s log</p>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="font-serif text-4xl font-medium leading-none sm:text-5xl">Guest list</h1>
+        <p class="mt-3 text-sm text-navy/70">Holy Baptism · January 10, 2027 · 12:00 PM</p>
+      </div>
+      <a href="index.html" class="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-navy/60">Back to invitation</a>
+    </div>
+
+    <form id="gate" class="mt-8 rounded-[1.5rem] border border-navy/10 bg-white/80 p-5 shadow-[0_24px_50px_-36px_rgba(27,54,93,0.5)] sm:p-7">
+      <label class="text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#2a466e]" for="passcode">Passcode</label>
+      <input id="passcode" name="passcode" type="password" autocomplete="current-password" required class="mt-2 w-full px-4 py-3.5" />
+      <p id="gate-error" class="mt-2 min-h-5 text-sm text-[#8c3f36]" role="alert"></p>
+      <button id="unlock" type="submit" class="action mt-2 flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full px-6 text-[0.72rem] font-medium uppercase tracking-[0.16em]">
+        <span id="unlock-spinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-cream/30 border-t-cream"></span>
+        <span>View guests</span>
+      </button>
+    </form>
+
+    <section id="board" hidden class="mt-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="count" class="font-serif text-2xl">No guests yet</p>
+        <div class="flex gap-2">
+          <button id="refresh" type="button" class="rounded-full border border-navy/15 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.16em]">Refresh</button>
+          <button id="lock" type="button" class="rounded-full border border-navy/15 px-4 py-2 text-[0.68rem] font-medium uppercase tracking-[0.16em]">Lock</button>
+        </div>
+      </div>
+      <a id="sheet-link" class="mt-3 inline-block text-sm text-navy/70 underline decoration-gold underline-offset-4" hidden target="_blank" rel="noopener noreferrer">Open the RSVPs tab in Google Sheets</a>
+      <label class="mt-5 block text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#2a466e]" for="search">Find a name</label>
+      <input id="search" type="search" placeholder="Search guests" class="mt-2 w-full px-4 py-3" />
+      <p id="list-error" class="mt-3 text-sm text-[#8c3f36]" role="alert"></p>
+      <p id="empty" hidden class="mt-6 rounded-2xl border border-dashed border-gold/70 px-4 py-8 text-center text-sm leading-relaxed text-navy/75">
+        No guests have been logged yet. Names appear here after a successful RSVP, on the sheet tab named RSVPs.
+      </p>
+      <ul id="guests" class="mt-4 divide-y divide-navy/10 overflow-hidden rounded-[1.25rem] border border-navy/10 bg-white/80"></ul>
+    </section>
+  </main>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyaES31tzzikOTEkVhYWAdRJziJJry6fsSIJtyaZTYwLtGcPOU4gqzl-l5fgmOzDKFLIw/exec";
+    const STORAGE_KEY = "baptism-guest-list-key";
+
+    const gate = document.getElementById("gate");
+    const board = document.getElementById("board");
+    const passcodeInput = document.getElementById("passcode");
+    const gateError = document.getElementById("gate-error");
+    const listError = document.getElementById("list-error");
+    const unlockButton = document.getElementById("unlock");
+    const unlockSpinner = document.getElementById("unlock-spinner");
+    const countEl = document.getElementById("count");
+    const emptyEl = document.getElementById("empty");
+    const guestsEl = document.getElementById("guests");
+    const searchEl = document.getElementById("search");
+    const sheetLink = document.getElementById("sheet-link");
+
+    let guests = [];
+    let passcode = sessionStorage.getItem(STORAGE_KEY) || "";
+
+    function setBusy(isBusy) {
+      unlockButton.disabled = isBusy;
+      unlockSpinner.classList.toggle("hidden", !isBusy);
+    }
+
+    function guestLabel(count) {
+      if (count === 1) return "1 guest";
+      return count + " guests";
+    }
+
+    function render() {
+      const query = searchEl.value.trim().toLowerCase();
+      const visible = guests.filter(function (guest) {
+        return !query || guest.name.toLowerCase().indexOf(query) !== -1;
+      });
+      guestsEl.replaceChildren();
+      countEl.textContent = guests.length ? guestLabel(guests.length) : "No guests yet";
+      const noMatches = guests.length > 0 && visible.length === 0;
+      emptyEl.hidden = guests.length > 0 && !noMatches;
+      guestsEl.hidden = visible.length === 0;
+      emptyEl.textContent = noMatches
+        ? "No guests match that search."
+        : "No guests have been logged yet. Names appear here after a successful RSVP, on the sheet tab named RSVPs.";
+
+      visible.forEach(function (guest, index) {
+        const item = document.createElement("li");
+        item.className = "flex items-start gap-4 px-4 py-4 sm:px-5";
+
+        const number = document.createElement("span");
+        number.className = "mt-0.5 w-8 shrink-0 font-serif text-lg text-gold";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const copy = document.createElement("div");
+        const name = document.createElement("p");
+        name.className = "font-serif text-xl leading-tight";
+        name.textContent = guest.name;
+        const when = document.createElement("p");
+        when.className = "mt-1 text-sm text-navy/65";
+        when.textContent = guest.timestamp || guest.submittedAt || "";
+        copy.append(name, when);
+
+        item.append(number, copy);
+        guestsEl.append(item);
+      });
+    }
+
+    async function loadGuests() {
+      listError.textContent = "";
+      setBusy(true);
+      const controller = new AbortController();
+      const timeout = window.setTimeout(function () { controller.abort(); }, 20000);
+      try {
+        const url = new URL(GAS_WEB_APP_URL);
+        url.searchParams.set("list", "1");
+        url.searchParams.set("key", passcode);
+        const response = await fetch(url.toString(), { method: "GET", redirect: "follow", signal: controller.signal });
+        const text = await response.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("The web app is not public. In Apps Script, set Who has access to Anyone and deploy a new version.");
+        }
+        if (!data || data.ok !== true) {
+          throw new Error((data && data.error) || "Could not open the guest list. Please try again.");
+        }
+        if (!Array.isArray(data.guests)) {
+          throw new Error("Paste the updated Code.gs into Apps Script, deploy a new version, and try again.");
+        }
+
+        guests = data.guests;
+        sessionStorage.setItem(STORAGE_KEY, passcode);
+        gate.hidden = true;
+        board.hidden = false;
+        if (data.sheetUrl) {
+          sheetLink.href = data.sheetUrl;
+          sheetLink.hidden = false;
+        }
+        render();
+      } catch (error) {
+        const aborted = error && error.name === "AbortError";
+        gateError.textContent = aborted
+          ? "The request took too long. Please try again."
+          : (error && error.message ? error.message : "Could not open the guest list. Please try again.");
+        if (!gate.hidden) board.hidden = true;
+        else listError.textContent = gateError.textContent;
+      } finally {
+        window.clearTimeout(timeout);
+        setBusy(false);
+      }
+    }
+
+    document.getElementById("gate").addEventListener("submit", function (event) {
+      event.preventDefault();
+      passcode = passcodeInput.value.trim();
+      gateError.textContent = "";
+      if (!passcode) {
+        gateError.textContent = "Enter the passcode.";
+        return;
+      }
+      loadGuests();
+    });
+
+    document.getElementById("refresh").addEventListener("click", loadGuests);
+    document.getElementById("lock").addEventListener("click", function () {
+      sessionStorage.removeItem(STORAGE_KEY);
+      passcode = "";
+      passcodeInput.value = "";
+      guests = [];
+      board.hidden = true;
+      gate.hidden = false;
+      gateError.textContent = "";
+    });
+    searchEl.addEventListener("input", render);
+
+    if (passcode) {
+      passcodeInput.value = passcode;
+      loadGuests();
+    }
+  </script>
+</body>
+</html>
