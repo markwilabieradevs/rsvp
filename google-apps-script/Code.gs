@@ -16,7 +16,7 @@
  */
 var SPREADSHEET_ID = "";
 var SHEET_NAME = "RSVPs";
-var ADMIN_KEY = "liam-baptism-2027";
+var ADMIN_KEY = "1234";
 
 function doGet(e) {
   var params = (e && e.parameter) || {};
