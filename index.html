@@ -222,7 +222,7 @@
 
     .book {
       position: relative;
-      aspect-ratio: 1;
+      aspect-ratio: 3 / 4;
       perspective: 1800px;
       touch-action: pan-y;
       cursor: pointer;
@@ -351,7 +351,7 @@
       background: var(--gold);
     }
 
-    #guest-name {
+    .guest-input {
       font-size: 16px;
       background: #faf8f5;
       border: 1px solid rgba(27, 54, 93, 0.16);
@@ -360,21 +360,33 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    #guest-name::placeholder {
+    .guest-input::placeholder {
       color: rgba(27, 54, 93, 0.5);
       font-size: 14px;
       letter-spacing: -0.011em;
     }
 
-    #guest-name:focus {
+    .guest-input:focus {
       outline: none;
       border-color: var(--gold);
       box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
     }
 
-    #guest-name[aria-invalid="true"] {
+    .guest-input[aria-invalid="true"] {
       border-color: var(--error);
       box-shadow: 0 0 0 4px rgba(140, 63, 54, 0.12);
+    }
+
+    #add-guest {
+      border: 1px solid rgba(27, 54, 93, 0.18);
+      background: transparent;
+      color: var(--navy);
+    }
+
+    #add-guest:focus-visible,
+    .guest-remove:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
     }
 
     #submit-btn {
@@ -639,8 +651,8 @@
 
           <div class="mx-5 border-t border-dashed border-gold/70 sm:mx-8" aria-hidden="true"></div>
 
-          <div class="px-5 pt-6 sm:px-8">
-            <p class="kicker">Photos</p>
+          <div class="px-2 pt-6 sm:px-4">
+            <p class="kicker px-3 sm:px-4">Photos</p>
             <div id="gallery" class="gallery relative mt-3" role="region" aria-roledescription="book" aria-label="Photos of Mark William">
               <div id="gallery-viewport" class="book" tabindex="0">
                 <figure class="gallery-slide">
@@ -691,23 +703,35 @@
             </h2>
 
             <form id="rsvp-form" class="mt-5" novalidate>
-              <label class="kicker" for="guest-name">Full Name / Pangalan</label>
-              <input
-                id="guest-name"
-                name="name"
-                type="text"
-                required
-                maxlength="120"
-                autocomplete="name"
-                autocapitalize="words"
-                autocorrect="off"
-                spellcheck="false"
-                enterkeyhint="done"
-                placeholder="Enter your full name / Pangalan ng Bisita"
-                aria-describedby="form-error"
-                aria-invalid="false"
-                class="mt-2 w-full px-3.5 py-3.5 font-sans sm:px-4"
-              />
+              <div id="guest-fields">
+                <div>
+                  <label class="kicker" for="guest-name">Full Name / Pangalan</label>
+                  <input
+                    id="guest-name"
+                    name="name"
+                    type="text"
+                    required
+                    maxlength="120"
+                    autocomplete="name"
+                    autocapitalize="words"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="done"
+                    placeholder="Enter your full name / Pangalan ng Bisita"
+                    aria-describedby="form-error"
+                    aria-invalid="false"
+                    class="guest-input mt-2 w-full px-3.5 py-3.5 font-sans sm:px-4"
+                  />
+                </div>
+              </div>
+              <button
+                id="add-guest"
+                type="button"
+                class="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.16em]"
+              >
+                <span aria-hidden="true">+</span>
+                Add guest
+              </button>
               <p id="form-error" class="mt-2 min-h-5 text-sm text-[#8C3F36]" role="alert"></p>
               <button
                 id="submit-btn"
@@ -867,7 +891,8 @@
 
     (function () {
       const form = document.getElementById("rsvp-form");
-      const input = document.getElementById("guest-name");
+      const fields = document.getElementById("guest-fields");
+      const addButton = document.getElementById("add-guest");
       const button = document.getElementById("submit-btn");
       const errorEl = document.getElementById("form-error");
       const successEl = document.getElementById("success");
@@ -876,11 +901,54 @@
       const spinner = document.getElementById("spinner");
       const planeIcon = document.getElementById("plane-icon");
       const statusEl = document.getElementById("status");
+      const maxGuests = 10;
       let submitting = false;
 
-      function setError(message) {
+      function guestInputs() {
+        return Array.from(fields.querySelectorAll(".guest-input"));
+      }
+
+      function setError(message, field) {
         errorEl.textContent = message || "";
-        input.setAttribute("aria-invalid", message ? "true" : "false");
+        guestInputs().forEach(function (el) {
+          el.setAttribute("aria-invalid", "false");
+        });
+        if (field) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "form-error");
+        }
+      }
+
+      function addGuest() {
+        if (guestInputs().length >= maxGuests) return;
+        const row = document.createElement("div");
+        row.className = "mt-3 flex items-center gap-2";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 120;
+        input.required = true;
+        input.autocomplete = "name";
+        input.autocapitalize = "words";
+        input.spellcheck = false;
+        input.placeholder = "Guest name / Pangalan";
+        input.setAttribute("aria-label", "Guest name / Pangalan");
+        input.className = "guest-input min-w-0 flex-1 px-3.5 py-3.5 font-sans sm:px-4";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "guest-remove grid h-12 w-12 shrink-0 place-items-center rounded-full border border-navy/15 text-2xl leading-none text-navy";
+        remove.setAttribute("aria-label", "Remove guest");
+        remove.textContent = "×";
+        remove.addEventListener("click", function () {
+          row.remove();
+          addButton.hidden = false;
+        });
+        input.addEventListener("input", function () {
+          if (errorEl.textContent) setError("");
+        });
+        row.append(input, remove);
+        fields.appendChild(row);
+        input.focus();
+        if (guestInputs().length >= maxGuests) addButton.hidden = true;
       }
 
       function letterCount(value) {
@@ -901,17 +969,25 @@
       function setLoading(isLoading) {
         submitting = isLoading;
         button.disabled = isLoading;
+        addButton.disabled = isLoading;
         button.setAttribute("aria-busy", isLoading ? "true" : "false");
-        input.disabled = isLoading;
+        guestInputs().forEach(function (el) { el.disabled = isLoading; });
+        fields.querySelectorAll(".guest-remove").forEach(function (el) { el.disabled = isLoading; });
         spinner.classList.toggle("hidden", !isLoading);
         planeIcon.classList.toggle("hidden", isLoading);
         statusEl.textContent = isLoading ? "Sending your RSVP." : "";
       }
 
-      function showSuccess(name) {
+      function showSuccess(names) {
         heading.hidden = true;
         form.hidden = true;
-        loggedNameEl.textContent = name;
+        loggedNameEl.replaceChildren();
+        names.forEach(function (name) {
+          const line = document.createElement("span");
+          line.className = "mt-1 block";
+          line.textContent = name;
+          loggedNameEl.appendChild(line);
+        });
         successEl.hidden = false;
         statusEl.textContent = "Welcome Aboard! Your RSVP has been logged. Thank you for celebrating with us!";
         successEl.focus({ preventScroll: true });
@@ -935,12 +1011,22 @@
         event.preventDefault();
         if (submitting) return;
 
-        const name = input.value.trim().replace(/\s+/g, " ");
-        const problem = validate(name);
-        if (problem) {
-          setError(problem);
-          input.focus();
-          return;
+        const inputs = guestInputs();
+        const names = [];
+        for (let i = 0; i < inputs.length; i++) {
+          const name = inputs[i].value.trim().replace(/\s+/g, " ");
+          if (!name) {
+            setError("Please enter each guest’s name, or remove the empty one.", inputs[i]);
+            inputs[i].focus();
+            return;
+          }
+          const problem = validate(name);
+          if (problem) {
+            setError(problem, inputs[i]);
+            inputs[i].focus();
+            return;
+          }
+          names.push(name);
         }
         setError("");
 
@@ -950,40 +1036,46 @@
         }
 
         setLoading(true);
-        const controller = new AbortController();
-        const timeout = window.setTimeout(function () { controller.abort(); }, 20000);
+        const saved = [];
 
         try {
-          const response = await fetch(GAS_WEB_APP_URL, {
-            method: "POST",
-            redirect: "follow",
-            body: JSON.stringify({
-              name: name,
-              event: "Holy Baptism — Mark William L. Abiera",
-              submittedAt: new Date().toISOString(),
-            }),
-            signal: controller.signal,
-          });
-
-          const text = await response.text();
-          let data = null;
-          try { data = JSON.parse(text); } catch (err) { data = null; }
-
-          if (!response.ok || !data || data.ok !== true) {
-            const serverError = data && typeof data.error === "string" ? data.error : "";
-            throw new Error(serverError || "Could not save your RSVP. Please try again.");
+          for (let i = 0; i < names.length; i++) {
+            const controller = new AbortController();
+            const timeout = window.setTimeout(function () { controller.abort(); }, 20000);
+            try {
+              const response = await fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                redirect: "follow",
+                body: JSON.stringify({
+                  name: names[i],
+                  event: "Holy Baptism — Mark William L. Abiera",
+                  submittedAt: new Date().toISOString(),
+                }),
+                signal: controller.signal,
+              });
+              const text = await response.text();
+              let data = null;
+              try { data = JSON.parse(text); } catch (err) { data = null; }
+              if (!response.ok || !data || data.ok !== true) {
+                const serverError = data && typeof data.error === "string" ? data.error : "";
+                throw new Error(serverError || "Could not save your RSVP. Please try again.");
+              }
+              saved.push(names[i]);
+            } finally {
+              window.clearTimeout(timeout);
+            }
           }
 
-          showSuccess(name);
+          showSuccess(names);
         } catch (error) {
-          setError(guestMessage(error));
+          const detail = guestMessage(error);
+          setError(saved.length ? "Saved " + saved.join(", ") + ". " + detail : detail);
           setLoading(false);
-        } finally {
-          window.clearTimeout(timeout);
         }
       });
 
-      input.addEventListener("input", function () {
+      addButton.addEventListener("click", addGuest);
+      document.getElementById("guest-name").addEventListener("input", function () {
         if (errorEl.textContent) setError("");
       });
     })();
