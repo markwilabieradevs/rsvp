@@ -220,33 +220,94 @@
       display: none;
     }
 
-    .gallery-viewport {
-      display: flex;
+    .book {
+      position: relative;
       aspect-ratio: 1;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      border-radius: 1.15rem;
-      background: #f3efe8;
-      scrollbar-width: none;
+      perspective: 1800px;
+      touch-action: pan-y;
+      cursor: pointer;
+      border-radius: 0.35rem 0.9rem 0.9rem 0.35rem;
+      background: #e7dccb;
+      box-shadow:
+        0 18px 30px -22px rgba(27, 54, 93, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.7) inset;
     }
 
-    .gallery-viewport::-webkit-scrollbar {
-      display: none;
+    .book::before,
+    .book::after {
+      content: "";
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .book::before {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 16px;
+      background: linear-gradient(90deg, rgba(27, 54, 93, 0.22), rgba(27, 54, 93, 0.05) 70%, transparent);
+    }
+
+    .book::after {
+      top: 7px;
+      right: 0;
+      bottom: 7px;
+      width: 9px;
+      border-radius: 0 0.35rem 0.35rem 0;
+      background: repeating-linear-gradient(90deg, #f8f3ea 0 1px, #e3d5c2 1px 2px);
+    }
+
+    .book.is-instant .gallery-slide {
+      transition: none;
     }
 
     .gallery-slide {
-      position: relative;
-      min-width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: inherit;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.65, 0.05, 0.36, 1);
+    }
+
+    .gallery-slide.is-turned {
+      transform: rotateY(-180deg);
+    }
+
+    .gallery-slide img,
+    .page-back,
+    .gallery-slide::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .gallery-slide img {
       height: 100%;
       width: 100%;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 22%;
+      transform: translateZ(1px);
+    }
+
+    .gallery-slide::after {
+      content: "";
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(27, 54, 93, 0.2), transparent 18%);
+      transform: translateZ(2px);
+    }
+
+    .page-back {
+      background:
+        linear-gradient(270deg, rgba(27, 54, 93, 0.12), transparent 14%),
+        repeating-linear-gradient(180deg, transparent, transparent 22px, rgba(197, 160, 89, 0.2) 23px),
+        #f6f1e8;
+      transform: rotateY(180deg) translateZ(1px);
     }
 
     .gallery-nav {
@@ -269,8 +330,14 @@
       outline-offset: 3px;
     }
 
+    .gallery-nav { z-index: 5; }
     .gallery-nav.is-prev { left: 0.65rem; }
     .gallery-nav.is-next { right: 0.65rem; }
+
+    .gallery-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
 
     .gallery-dot {
       height: 0.45rem;
@@ -574,8 +641,8 @@
 
           <div class="px-5 pt-6 sm:px-8">
             <p class="kicker">Photos</p>
-            <div id="gallery" class="gallery relative mt-3" role="region" aria-roledescription="carousel" aria-label="Photos of Mark William">
-              <div id="gallery-viewport" class="gallery-viewport" tabindex="0">
+            <div id="gallery" class="gallery relative mt-3" role="region" aria-roledescription="book" aria-label="Photos of Mark William">
+              <div id="gallery-viewport" class="book" tabindex="0">
                 <figure class="gallery-slide">
                   <img src="assets/1.jpg" width="2048" height="1464" alt="Mark William L. Abiera smiling in a yellow outfit" />
                 </figure>
@@ -607,17 +674,13 @@
                   <img src="assets/10.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
                 </figure>
               </div>
-              <button id="gallery-prev" type="button" class="gallery-nav is-prev" aria-label="Previous photo">
+              <button id="gallery-prev" type="button" class="gallery-nav is-prev" aria-label="Previous page">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <button id="gallery-next" type="button" class="gallery-nav is-next" aria-label="Next photo">
+              <button id="gallery-next" type="button" class="gallery-nav is-next" aria-label="Next page">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <div id="gallery-dots" class="mt-3 flex justify-center gap-2" role="tablist" aria-label="Choose a photo">
-                <button type="button" class="gallery-dot" role="tab" aria-label="Photo 1 of 3" aria-selected="true"></button>
-                <button type="button" class="gallery-dot" role="tab" aria-label="Photo 2 of 3" aria-selected="false"></button>
-                <button type="button" class="gallery-dot" role="tab" aria-label="Photo 3 of 3" aria-selected="false"></button>
-              </div>
+              <div id="gallery-dots" class="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Choose a page"></div>
               <p id="gallery-status" class="sr-only" aria-live="polite"></p>
             </div>
           </div>
@@ -691,52 +754,95 @@
 
   <script>
     (function () {
-      const viewport = document.getElementById("gallery-viewport");
-      const slides = Array.from(viewport.querySelectorAll(".gallery-slide"));
-      const dots = Array.from(document.querySelectorAll(".gallery-dot"));
+      const book = document.getElementById("gallery-viewport");
+      const slides = Array.from(book.querySelectorAll(".gallery-slide"));
+      const dotsWrap = document.getElementById("gallery-dots");
       const status = document.getElementById("gallery-status");
+      const prev = document.getElementById("gallery-prev");
+      const next = document.getElementById("gallery-next");
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let index = 0;
+      let startX = 0;
+      let tracking = false;
+
+      slides.forEach(function (slide) {
+        const back = document.createElement("div");
+        back.className = "page-back";
+        back.setAttribute("aria-hidden", "true");
+        slide.appendChild(back);
+      });
+
+      const dots = slides.map(function (_, dotIndex) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "gallery-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", "Page " + (dotIndex + 1) + " of " + slides.length);
+        dot.addEventListener("click", function () { go(dotIndex); });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
 
       if (slides.length < 2) {
-        document.getElementById("gallery-prev").hidden = true;
-        document.getElementById("gallery-next").hidden = true;
-        document.getElementById("gallery-dots").hidden = true;
+        prev.hidden = true;
+        next.hidden = true;
+        dotsWrap.hidden = true;
         return;
       }
-      let scrollTimer = 0;
 
-      function update(next) {
-        index = (next + slides.length) % slides.length;
+      function render(from) {
+        const step = Math.abs(index - from) === 1;
+        if (!step || reduce) book.classList.add("is-instant");
+        slides.forEach(function (slide, slideIndex) {
+          const turning = step && ((slideIndex === from && index > from) || (slideIndex === index && index < from));
+          slide.classList.toggle("is-turned", slideIndex < index);
+          slide.style.zIndex = turning ? "40" : String(slideIndex < index ? slideIndex + 1 : slides.length - slideIndex);
+        });
+        if (book.classList.contains("is-instant")) {
+          book.getBoundingClientRect();
+          book.classList.remove("is-instant");
+        }
         dots.forEach(function (dot, dotIndex) {
           dot.setAttribute("aria-selected", dotIndex === index ? "true" : "false");
         });
-        status.textContent = "Photo " + (index + 1) + " of " + slides.length;
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        status.textContent = "Page " + (index + 1) + " of " + slides.length;
       }
 
-      function go(next) {
-        update(next);
-        viewport.scrollTo({
-          left: index * viewport.clientWidth,
-          behavior: reduce ? "auto" : "smooth",
-        });
+      function go(page) {
+        if (page < 0 || page >= slides.length || page === index) return;
+        const from = index;
+        index = page;
+        render(from);
       }
 
-      document.getElementById("gallery-prev").addEventListener("click", function () { go(index - 1); });
-      document.getElementById("gallery-next").addEventListener("click", function () { go(index + 1); });
-      dots.forEach(function (dot, dotIndex) {
-        dot.addEventListener("click", function () { go(dotIndex); });
+      prev.addEventListener("click", function () { go(index - 1); });
+      next.addEventListener("click", function () { go(index + 1); });
+
+      book.addEventListener("pointerdown", function (event) {
+        if (event.target.closest("button")) return;
+        tracking = true;
+        startX = event.clientX;
       });
 
-      viewport.addEventListener("scroll", function () {
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(function () {
-          const next = Math.round(viewport.scrollLeft / Math.max(viewport.clientWidth, 1));
-          if (next !== index && next >= 0 && next < slides.length) update(next);
-        }, 70);
+      book.addEventListener("pointerup", function (event) {
+        if (!tracking) return;
+        tracking = false;
+        const dx = event.clientX - startX;
+        if (dx <= -36) go(index + 1);
+        else if (dx >= 36) go(index - 1);
+        else if (Math.abs(dx) < 8) {
+          const rect = book.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          if (x > rect.width * 0.62) go(index + 1);
+          else if (x < rect.width * 0.38) go(index - 1);
+        }
       });
 
-      viewport.addEventListener("keydown", function (event) {
+      book.addEventListener("pointercancel", function () { tracking = false; });
+
+      book.addEventListener("keydown", function (event) {
         if (event.key === "ArrowRight") {
           event.preventDefault();
           go(index + 1);
@@ -746,6 +852,8 @@
           go(index - 1);
         }
       });
+
+      render(0);
     })();
   </script>
   <script>
