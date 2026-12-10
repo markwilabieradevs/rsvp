@@ -470,7 +470,8 @@
     }
 
     #add-guest,
-    #add-more {
+    #add-more,
+    #back-invite {
       border: 1px solid rgba(27, 54, 93, 0.18);
       background: transparent;
       color: var(--navy);
@@ -478,6 +479,7 @@
 
     #add-guest:focus-visible,
     #add-more:focus-visible,
+    #back-invite:focus-visible,
     .guest-remove:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 3px;
@@ -863,11 +865,104 @@
             <span aria-hidden="true">+</span>
             Add more guests
           </button>
+          <button id="back-invite" type="button" class="mx-auto mt-3 flex min-h-11 w-full items-center justify-center rounded-full px-4 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.16em]">
+            Back to invitation
+          </button>
         </footer>
       </article>
     </section>
 
-    <main id="invite" class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-20 sm:px-8 lg:px-10 lg:pb-20 lg:pt-24">
+    <main id="invite" class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-16 sm:px-8 lg:px-10 lg:pb-20 lg:pt-20">
+      <div id="passport-open" class="mx-auto w-full max-w-md">
+        <div id="gallery" class="gallery relative" role="region" aria-roledescription="book" aria-label="Passport and photos of Mark William">
+          <div id="gallery-viewport" class="book" tabindex="0">
+            <figure class="gallery-slide passport-slide">
+              <div class="passport">
+                <p class="passport-country">Pilipinas</p>
+                <svg class="passport-seal" viewBox="0 0 160 180" aria-hidden="true">
+                  <defs>
+                    <clipPath id="ph-shield">
+                      <path d="M24 12h112v88c0 32-56 68-56 68S24 132 24 100V12z"/>
+                    </clipPath>
+                    <clipPath id="ph-azure">
+                      <rect x="24" y="62" width="56" height="110"/>
+                    </clipPath>
+                    <clipPath id="ph-gules">
+                      <rect x="80" y="62" width="56" height="110"/>
+                    </clipPath>
+                  </defs>
+                  <g clip-path="url(#ph-shield)" fill="none" stroke="currentColor" stroke-width="1.15">
+                    <g clip-path="url(#ph-azure)">
+                      <path d="M20 70h70M20 77h70M20 84h70M20 91h70M20 98h70M20 105h70M20 112h70M20 119h70M20 126h70M20 133h70M20 140h70M20 147h70M20 154h70"/>
+                    </g>
+                    <g clip-path="url(#ph-gules)">
+                      <path d="M86 58v112M93 58v112M100 58v112M107 58v112M114 58v112M121 58v112M128 58v112M135 58v112"/>
+                    </g>
+                  </g>
+                  <path d="M24 12h112v88c0 32-56 68-56 68S24 132 24 100V12z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="M24 62h112M80 62v78" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <polygon points="46.0,31.0 47.6,35.8 52.7,35.8 48.5,38.8 50.1,43.7 46.0,40.7 41.9,43.7 43.5,38.8 39.3,35.8 44.4,35.8" fill="currentColor"/>
+                  <polygon points="80.0,31.0 81.6,35.8 86.7,35.8 82.5,38.8 84.1,43.7 80.0,40.7 75.9,43.7 77.5,38.8 73.3,35.8 78.4,35.8" fill="currentColor"/>
+                  <polygon points="114.0,31.0 115.6,35.8 120.7,35.8 116.5,38.8 118.1,43.7 114.0,40.7 109.9,43.7 111.5,38.8 107.3,35.8 112.4,35.8" fill="currentColor"/>
+                  <polygon points="80.0,76.0 86.1,89.2 99.8,84.2 94.8,97.9 108.0,104.0 94.8,110.1 99.8,123.8 86.1,118.8 80.0,132.0 73.9,118.8 60.2,123.8 65.2,110.1 52.0,104.0 65.2,97.9 60.2,84.2 73.9,89.2" fill="currentColor"/>
+                  <circle cx="80" cy="104" r="9.5" fill="#760d09"/>
+                  <circle cx="80" cy="104" r="3.2" fill="currentColor"/>
+                </svg>
+                <p class="passport-doc">Pasaporte</p>
+                <svg class="passport-chip" viewBox="0 0 34 24" aria-hidden="true">
+                  <rect x="1.4" y="1.4" width="31.2" height="21.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <circle cx="17" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                  <circle cx="17" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+              </div>
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/1.jpg" width="2048" height="1464" alt="Mark William L. Abiera smiling in a yellow outfit" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/2.jpg" width="3964" height="2831" alt="Mark William L. Abiera sitting with his toys" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/3.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/4.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/5.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/6.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/7.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/8.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/9.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/10.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
+              <p id="checkin-note" class="page-note" hidden>You can now view the invitation</p>
+            </figure>
+          </div>
+          <button id="gallery-prev" type="button" class="gallery-nav is-prev" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="gallery-next" type="button" class="gallery-nav is-next" aria-label="Next page">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="gallery-dots" class="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Choose a page"></div>
+          <p id="gallery-status" class="sr-only" aria-live="polite"></p>
+          <p id="gallery-prompt" class="mt-4 px-3 text-center text-[0.72rem] font-medium uppercase leading-relaxed tracking-[0.14em] text-navy sm:px-4">
+            See all the photos to view the invitation
+          </p>
+        </div>
+      </div>
+
+      <div id="page" class="mt-12 scroll-mt-8 sm:mt-16" hidden>
       <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.05fr)] lg:gap-16">
         <header class="text-center">
           <p class="rise flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] font-medium uppercase tracking-[0.28em] text-navy sm:text-xs sm:tracking-[0.38em]">
@@ -1009,97 +1104,8 @@
 
           <div class="mx-5 border-t border-dashed border-gold/70 sm:mx-8" aria-hidden="true"></div>
 
-          <div class="px-2 pt-6 sm:px-4">
-            <p class="kicker px-3 sm:px-4">Photos</p>
-            <div id="gallery" class="gallery relative mt-3" role="region" aria-roledescription="book" aria-label="Photos of Mark William">
-              <div id="gallery-viewport" class="book" tabindex="0">
-                <figure class="gallery-slide passport-slide">
-                  <div class="passport">
-                    <p class="passport-country">Pilipinas</p>
-                    <svg class="passport-seal" viewBox="0 0 160 180" aria-hidden="true">
-                      <defs>
-                        <clipPath id="ph-shield">
-                          <path d="M24 12h112v88c0 32-56 68-56 68S24 132 24 100V12z"/>
-                        </clipPath>
-                        <clipPath id="ph-azure">
-                          <rect x="24" y="62" width="56" height="110"/>
-                        </clipPath>
-                        <clipPath id="ph-gules">
-                          <rect x="80" y="62" width="56" height="110"/>
-                        </clipPath>
-                      </defs>
-                      <g clip-path="url(#ph-shield)" fill="none" stroke="currentColor" stroke-width="1.15">
-                        <g clip-path="url(#ph-azure)">
-                          <path d="M20 70h70M20 77h70M20 84h70M20 91h70M20 98h70M20 105h70M20 112h70M20 119h70M20 126h70M20 133h70M20 140h70M20 147h70M20 154h70"/>
-                        </g>
-                        <g clip-path="url(#ph-gules)">
-                          <path d="M86 58v112M93 58v112M100 58v112M107 58v112M114 58v112M121 58v112M128 58v112M135 58v112"/>
-                        </g>
-                      </g>
-                      <path d="M24 12h112v88c0 32-56 68-56 68S24 132 24 100V12z" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                      <path d="M24 62h112M80 62v78" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                      <polygon points="46.0,31.0 47.6,35.8 52.7,35.8 48.5,38.8 50.1,43.7 46.0,40.7 41.9,43.7 43.5,38.8 39.3,35.8 44.4,35.8" fill="currentColor"/>
-                      <polygon points="80.0,31.0 81.6,35.8 86.7,35.8 82.5,38.8 84.1,43.7 80.0,40.7 75.9,43.7 77.5,38.8 73.3,35.8 78.4,35.8" fill="currentColor"/>
-                      <polygon points="114.0,31.0 115.6,35.8 120.7,35.8 116.5,38.8 118.1,43.7 114.0,40.7 109.9,43.7 111.5,38.8 107.3,35.8 112.4,35.8" fill="currentColor"/>
-                      <polygon points="80.0,76.0 86.1,89.2 99.8,84.2 94.8,97.9 108.0,104.0 94.8,110.1 99.8,123.8 86.1,118.8 80.0,132.0 73.9,118.8 60.2,123.8 65.2,110.1 52.0,104.0 65.2,97.9 60.2,84.2 73.9,89.2" fill="currentColor"/>
-                      <circle cx="80" cy="104" r="9.5" fill="#760d09"/>
-                      <circle cx="80" cy="104" r="3.2" fill="currentColor"/>
-                    </svg>
-                    <p class="passport-doc">Pasaporte</p>
-                    <svg class="passport-chip" viewBox="0 0 34 24" aria-hidden="true">
-                      <rect x="1.4" y="1.4" width="31.2" height="21.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                      <circle cx="17" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
-                      <circle cx="17" cy="12" r="1.5" fill="currentColor"/>
-                    </svg>
-                  </div>
-                </figure>
-                <figure class="gallery-slide">
-                  <img src="assets/1.jpg" width="2048" height="1464" alt="Mark William L. Abiera smiling in a yellow outfit" />
-                </figure>
-                <figure class="gallery-slide">
-                  <img src="assets/2.jpg" width="3964" height="2831" alt="Mark William L. Abiera sitting with his toys" />
-                </figure>
-                <figure class="gallery-slide">
-                  <img src="assets/3.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/4.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/5.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/6.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/7.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/8.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/9.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                </figure>
-                 <figure class="gallery-slide">
-                  <img src="assets/10.jpg" width="1024" height="1024" alt="Illustrated portrait of Mark William L. Abiera as a little pilot" />
-                  <p id="checkin-note" class="page-note" hidden>You can now check in your attendance</p>
-                </figure>
-              </div>
-              <button id="gallery-prev" type="button" class="gallery-nav is-prev" aria-label="Previous page">
-                <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button id="gallery-next" type="button" class="gallery-nav is-next" aria-label="Next page">
-                <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <div id="gallery-dots" class="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Choose a page"></div>
-              <p id="gallery-status" class="sr-only" aria-live="polite"></p>
-              <p id="gallery-prompt" class="mt-4 px-3 text-center text-[0.72rem] font-medium uppercase leading-relaxed tracking-[0.14em] text-navy sm:px-4">
-                See all the photos to confirm your attendance
-              </p>
-            </div>
-          </div>
 
-          <div id="rsvp" class="px-5 py-6 sm:px-8 sm:py-8" hidden>
+          <div id="rsvp" class="px-5 py-6 sm:px-8 sm:py-8">
             <h2 id="rsvp-heading" class="text-[0.72rem] font-medium uppercase leading-relaxed tracking-[0.16em] text-navy sm:text-xs sm:tracking-[0.2em]">
               Pilot’s Log: Confirm Your Attendance
             </h2>
@@ -1166,6 +1172,7 @@
         Holy Baptism &amp; 1st Birthday · 10 January 2027
         <a href="admin.html" class="mt-3 block tracking-[0.28em] text-navy/40">Guest list</a>
       </p>
+      </div>
     </main>
   </div>
 
@@ -1177,28 +1184,28 @@
       const status = document.getElementById("gallery-status");
       const prev = document.getElementById("gallery-prev");
       const next = document.getElementById("gallery-next");
-      const rsvp = document.getElementById("rsvp");
+      const page = document.getElementById("page");
       const prompt = document.getElementById("gallery-prompt");
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const seen = new Set([0]);
       let index = 0;
       let startX = 0;
       let tracking = false;
-      let rsvpShown = false;
+      let pageShown = false;
 
-      function revealRsvp() {
-        if (rsvpShown) return;
-        rsvpShown = true;
-        rsvp.hidden = false;
+      function revealPage() {
+        if (pageShown) return;
+        pageShown = true;
+        page.hidden = false;
         prompt.hidden = true;
         document.getElementById("checkin-note").hidden = false;
-        status.textContent = "You can now check in your attendance.";
-        rsvp.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+        status.textContent = "You can now view the invitation.";
+        page.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }
 
       function noteSeen() {
         seen.add(index);
-        if (seen.size === slides.length) revealRsvp();
+        if (seen.size === slides.length) revealPage();
       }
 
       slides.forEach(function (slide) {
@@ -1223,7 +1230,7 @@
         prev.hidden = true;
         next.hidden = true;
         dotsWrap.hidden = true;
-        revealRsvp();
+        revealPage();
         return;
       }
 
@@ -1316,6 +1323,7 @@
       const savedNote = document.getElementById("saved-note");
       const savedNamesEl = document.getElementById("saved-names");
       const addMoreButton = document.getElementById("add-more");
+      const backButton = document.getElementById("back-invite");
       const spinner = document.getElementById("spinner");
       const planeIcon = document.getElementById("plane-icon");
       const statusEl = document.getElementById("status");
@@ -1422,6 +1430,19 @@
         spinner.classList.add("hidden");
         planeIcon.classList.remove("hidden");
         submitting = false;
+      }
+
+      function showInvitation() {
+        resetForm();
+        nameLines(savedNamesEl, logged);
+        savedNote.hidden = false;
+        ticket.hidden = true;
+        invite.hidden = false;
+        heading.hidden = false;
+        form.hidden = false;
+        statusEl.textContent = "Back to the invitation.";
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("page").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }
 
       function showFormAgain() {
@@ -1533,6 +1554,7 @@
 
       addButton.addEventListener("click", addGuest);
       addMoreButton.addEventListener("click", showFormAgain);
+      backButton.addEventListener("click", showInvitation);
       document.getElementById("guest-name").addEventListener("input", function () {
         if (errorEl.textContent) setError("");
       });
